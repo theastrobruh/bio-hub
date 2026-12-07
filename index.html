@@ -105,21 +105,76 @@
 
         @media (min-width: 900px) {
             .hub-container {
-                max-width: 1040px;
+                max-width: 1120px;
                 display: grid;
-                grid-template-columns: 1.35fr 0.9fr;
-                gap: 28px;
+                grid-template-columns: 1.45fr 0.85fr;
+                gap: 24px;
                 align-items: start;
-                padding: 40px 32px 60px 32px;
+                padding: 24px 32px;
             }
 
             .hub-container .profile-section {
                 margin-bottom: 0;
+                padding: 26px 24px;
+            }
+
+            .hub-container .avatar-frame {
+                width: 96px;
+                height: 96px;
+                margin-bottom: 12px;
+            }
+
+            .hub-container .profile-actions {
+                margin-top: 14px;
+            }
+
+            .hub-container .skills-wrapper.open {
+                margin-top: 16px;
+                padding-top: 16px;
+            }
+
+            .hub-container .panel-intro {
+                margin-bottom: 14px;
+                font-size: 0.82rem;
+            }
+
+            .hub-container .apps-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .hub-container .app-card {
+                padding: 12px 10px;
+                gap: 8px;
+            }
+
+            .hub-container .app-logo-wrap {
+                height: 52px;
+                padding: 6px;
+            }
+
+            .hub-container .app-logo-wrap.square .app-logo {
+                width: 34px;
+                height: 34px;
+            }
+
+            .hub-container .app-tagline {
+                font-size: 0.68rem;
+                line-height: 1.35;
+            }
+
+            .hub-container #statsWrapper .skill-category {
+                margin-bottom: 14px;
+            }
+
+            .hub-container #statsWrapper .skill-item {
+                margin-bottom: 8px;
             }
 
             .hub-container footer {
                 grid-column: 1 / -1;
                 text-align: center;
+                margin-top: 8px;
             }
         }
 
