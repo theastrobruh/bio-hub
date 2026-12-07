@@ -103,6 +103,26 @@
             animation: fadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s;
         }
 
+        @media (min-width: 900px) {
+            .hub-container {
+                max-width: 1040px;
+                display: grid;
+                grid-template-columns: 1.35fr 0.9fr;
+                gap: 28px;
+                align-items: start;
+                padding: 40px 32px 60px 32px;
+            }
+
+            .hub-container .profile-section {
+                margin-bottom: 0;
+            }
+
+            .hub-container footer {
+                grid-column: 1 / -1;
+                text-align: center;
+            }
+        }
+
         @media (max-width: 480px) {
             .hub-container {
                 padding: 16px 14px 72px 14px;
