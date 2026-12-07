@@ -92,8 +92,8 @@
         */
         .hub-container {
             width: 100%;
-            max-width: 480px;
-            padding: 20px 20px 80px 20px;
+            max-width: 560px;
+            padding: 24px 20px 80px 20px;
             /* Espacio extra para scroll */
             z-index: 10;
             display: flex;
@@ -101,6 +101,12 @@
             align-items: center;
             opacity: 0;
             animation: fadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s;
+        }
+
+        @media (max-width: 480px) {
+            .hub-container {
+                padding: 16px 14px 72px 14px;
+            }
         }
 
         /* Sección de Perfil */
@@ -408,6 +414,7 @@
             font-size: 0.88rem;
             color: #cbd5e1;
             line-height: 1.6;
+            text-align: center;
         }
 
         .inline-link {
@@ -426,46 +433,50 @@
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            gap: 14px;
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 460px) {
             .apps-grid {
                 grid-template-columns: 1fr;
+                gap: 12px;
             }
         }
 
         .app-card {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 14px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.035);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            align-items: center;
+            text-align: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 18px 14px 16px;
+            border-radius: 18px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.09);
             text-decoration: none;
             color: var(--text-primary);
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
             overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
         .app-card::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at top right, color-mix(in srgb, var(--app-accent) 18%, transparent), transparent 65%);
+            background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--app-accent) 24%, transparent), transparent 70%);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
         }
 
         .app-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-4px);
             border-color: var(--app-accent, var(--accent-cyan));
-            background: rgba(255, 255, 255, 0.06);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 16px color-mix(in srgb, var(--app-accent) 22%, transparent);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 22px color-mix(in srgb, var(--app-accent) 28%, transparent);
         }
 
         .app-card:hover::before {
@@ -473,53 +484,65 @@
         }
 
         .app-logo-wrap {
-            height: 44px;
+            width: 100%;
+            height: 68px;
             display: flex;
             align-items: center;
-            justify-content: flex-start;
-            padding: 4px 6px;
-            border-radius: 10px;
-            background: rgba(5, 8, 20, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: radial-gradient(circle at center, rgba(16, 22, 44, 0.9), rgba(5, 8, 20, 0.75));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.45);
         }
 
         .app-logo-wrap.wide .app-logo {
-            max-width: 100%;
-            max-height: 30px;
+            max-width: 92%;
+            max-height: 44px;
+            width: auto;
+            height: auto;
             object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
         }
 
         .app-logo-wrap.square .app-logo {
-            width: 34px;
-            height: 34px;
+            width: 42px;
+            height: 42px;
             object-fit: contain;
+            filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--app-accent) 45%, transparent));
         }
 
         .app-meta {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            align-items: center;
+            gap: 5px;
+            width: 100%;
         }
 
         .app-title-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             gap: 6px;
+            width: 100%;
         }
 
         .app-name {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 700;
             color: #ffffff;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
         }
 
         .app-arrow {
+            position: absolute;
+            top: 10px;
+            right: 12px;
             font-size: 0.85rem;
             color: var(--app-accent, var(--accent-cyan));
-            opacity: 0.7;
+            opacity: 0.55;
             transition: transform 0.25s ease, opacity 0.25s ease;
         }
 
@@ -529,8 +552,8 @@
         }
 
         .app-tagline {
-            font-size: 0.72rem;
-            line-height: 1.4;
+            font-size: 0.74rem;
+            line-height: 1.45;
             color: var(--text-secondary);
         }
 
