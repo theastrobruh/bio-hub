@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="460" height="120" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="460" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816" />
+      <stop offset="50%" stop-color="#0a1026" />
+      <stop offset="100%" stop-color="#050510" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff">
+        <animate attributeName="stop-color" values="#00f0ff;#ff00de;#00f0ff" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#ff00de">
+        <animate attributeName="stop-color" values="#ff00de;#00f0ff;#ff00de" dur="6s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Card frame -->
+  <rect x="4" y="4" width="452" height="112" rx="20" fill="url(#bgGrad)" stroke="url(#accentGrad)" stroke-width="1.5" stroke-opacity="0.65" />
+
+  <!-- Subtle stars -->
+  <circle cx="38" cy="24" r="1.2" fill="#00f0ff" opacity="0.7">
+    <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.2s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="420" cy="28" r="1.4" fill="#ff00de" opacity="0.6">
+    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="4s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="395" cy="94" r="1.1" fill="#ffd700" opacity="0.6">
+    <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Animated Orbital Hub Emblem -->
+  <g transform="translate(76, 60)">
+    <circle cx="0" cy="0" r="30" stroke="url(#accentGrad)" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.85">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="12s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="0" r="21" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.45" stroke-dasharray="4 4">
+      <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="8s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="0" r="10" fill="url(#accentGrad)" filter="url(#glow)">
+      <animate attributeName="r" values="9;11;9" dur="3s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="128" y="62" font-family="'Segoe UI', 'Orbitron', sans-serif" font-size="36" font-weight="800" letter-spacing="2" fill="#ffffff" filter="url(#glow)">
+    bio-hub
+  </text>
+  <text x="130" y="86" font-family="'Segoe UI', 'Montserrat', sans-serif" font-size="12" font-weight="500" letter-spacing="3.5" fill="#94a3b8">
+    COSMIC LINK-IN-BIO &amp; APP SHOWCASE
+  </text>
+</svg>
